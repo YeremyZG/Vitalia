@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#8BC34A">
+    <title>Vitalia - Senior App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <svg style="display:none;">
+        <defs>
+            <filter id="protanopia">
+                <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0  0.558, 0.442, 0, 0, 0  0, 0.242, 0.758, 0, 0  0, 0, 0, 1, 0"/>
+            </filter>
+            <filter id="deuteranopia">
+                <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0  0.7, 0.3, 0, 0, 0  0, 0.3, 0.7, 0, 0  0, 0, 0, 1, 0"/>
+            </filter>
+            <filter id="tritanopia">
+                <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0  0, 0.433, 0.567, 0, 0  0, 0.475, 0.525, 0, 0  0, 0, 0, 1, 0"/>
+            </filter>
+        </defs>
+    </svg>
+</head>
+<body>
+    <!-- PANTALLA 1: SPLASH -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-logo">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="60" r="25" fill="white"/>
+                <path d="M100 90 Q70 120 60 160 Q80 140 100 130 Q120 140 140 160 Q130 120 100 90" fill="white"/>
+                <path d="M100 160 Q60 180 40 200 Q80 190 100 170 Q120 190 160 200 Q140 180 100 160" fill="#8BC34A"/>
+                <path d="M100 130 Q50 110 30 80 Q60 100 100 120 Q140 100 170 80 Q150 110 100 130" fill="#689F38"/>
+            </svg>
+        </div>
+        <h1 class="splash-title">VITALIA</h1>
+        <p class="splash-subtitle">Tu compañero de bienestar</p>
+        <p style="margin-top: 40px; color: rgba(255,255,255,0.7); font-size: 18px;">Cargando...</p>
+    </div>
+
+    <!-- PANTALLA 2: DASHBOARD -->
+    <div id="dashboard-screen" class="screen">
+        <div class="weather-widget">
+            <div class="weather-info">
+                <h2 id="weather-temp">--°</h2>
+                <p id="weather-city">Detectando ubicación...</p>
+            </div>
+            <div class="weather-icon" id="weather-icon">🌤️</div>
+        </div>
+
+        <div class="functions-grid">
+            <button class="function-btn btn-medicamento" onclick="navigateTo('medicamentos')">
+                <i class="fas fa-pills"></i>
+                <span>Medicamentos</span>
+            </button>
+            <button class="function-btn btn-sos" onclick="navigateTo('asistente')">
+                <i class="fas fa-plus-circle"></i>
+                <span>Síntomas</span>
+            </button>
+            <button class="function-btn btn-movilidad" onclick="navigateTo('movilidad')">
+                <i class="fas fa-running"></i>
+                <span>Movilidad</span>
+            </button>
+            <button class="function-btn btn-multimedia" onclick="navigateTo('multimedia')">
+                <i class="fas fa-ellipsis-h"></i>
+                <span>Multimedia</span>
+            </button>
+        </div>
+
+        <div class="dashboard-bottom">
+            <div class="profile-card" onclick="navigateTo('asistente')">
+                <i class="fas fa-user-circle"></i>
+                <span style="font-size: 22px; font-weight: bold;">Asistente IA</span>
+            </div>
+            <div class="meditation-card" onclick="navigateTo('meditacion')">
+                <svg viewBox="0 0 100 100">
+                    <path d="M50 10 Q30 30 20 50 Q30 45 50 40 Q70 45 80 50 Q70 30 50 10" fill="none" stroke="white" stroke-width="3"/>
+                    <path d="M50 40 Q25 50 15 70 Q35 60 50 55 Q65 60 85 70 Q75 50 50 40" fill="none" stroke="white" stroke-width="3"/>
+                    <path d="M50 55 Q30 65 25 85 Q40 75 50 70 Q60 75 75 85 Q70 65 50 55" fill="none" stroke="white" stroke-width="3"/>
+                </svg>
+                <span style="font-size: 22px; font-weight: bold;">Meditación</span>
+            </div>
+        </div>
+
+        <div class="sos-banner" onclick="navigateTo('sos')">
+            <div>
+                <h2>SOS</h2>
+                <p style="font-size: 18px; opacity: 0.9;">Emergencia</p>
+            </div>
+            <div class="sos-contacts-preview">
+                <div class="sos-contact-item"><i class="fas fa-user"></i><span>Doctor asiste...</span></div>
+                <div class="sos-contact-item"><i class="fas fa-user"></i><span>Elza Pato</span></div>
+            </div>
+        </div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 3: MULTIMEDIA -->
+    <div id="multimedia-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-tv"></i> Multimedia</h1>
+        </div>
+        <div class="multimedia-categories">
+            <div class="category-card" onclick="showMultimediaSubcategory('tv')">
+                <div><h2>Programas TV</h2><p style="color: #666; margin-top: 5px;">Canales y programación</p></div>
+                <i class="fas fa-tv"></i>
+            </div>
+            <div class="category-card" onclick="showMultimediaSubcategory('cultura')">
+                <div><h2>Cultura</h2><p style="color: #666; margin-top: 5px;">Arte, historia y tradiciones</p></div>
+                <i class="fas fa-landmark"></i>
+            </div>
+            <div class="category-card" onclick="showMultimediaSubcategory('naturaleza')">
+                <div><h2>Naturaleza</h2><p style="color: #666; margin-top: 5px;">Documentales y paisajes</p></div>
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="category-card" onclick="showMultimediaSubcategory('musica')">
+                <div><h2>Multimedia</h2><p style="color: #666; margin-top: 5px;">Música, videos y más</p></div>
+                <i class="fas fa-music"></i>
+            </div>
+        </div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 4: SUBCATEGORÍAS MULTIMEDIA -->
+    <div id="multimedia-sub-screen" class="screen">
+        <div class="screen-header">
+            <button onclick="navigateTo('multimedia')" style="background:none;border:none;font-size:24px;position:absolute;left:20px;top:50%;transform:translateY(-50%);cursor:pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1 id="subcategory-title">Multimedia</h1>
+        </div>
+        <div class="subcategory-list" id="subcategory-list"></div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 5: ASISTENTE VIRTUAL -->
+    <div id="asistente-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-robot"></i> Asistente Virtual</h1>
+        </div>
+        <div class="asistente-welcome">
+            <h2>¿Qué síntomas presenta?</h2>
+            <p>Hola, soy su asistente virtual. Sus consultas serán atendidas de forma eficaz. ¿En qué podemos atenderle?</p>
+        </div>
+        <div class="input-options">
+            <button class="input-option input-voz" onclick="startVoiceInput()">
+                <i class="fas fa-microphone"></i><span>Voz</span>
+            </button>
+            <button class="input-option input-chat" onclick="startChatInput()">
+                <i class="fas fa-comment-dots"></i><span>Chat</span>
+            </button>
+        </div>
+        <div class="sintomas-categories">
+            <button class="sintoma-btn sintoma-fisico" onclick="selectSymptomCategory('fisico')">
+                <i class="fas fa-walking"></i> Físicos & Movilidad
+            </button>
+            <button class="sintoma-btn sintoma-psicologico" onclick="selectSymptomCategory('psicologico')">
+                <i class="fas fa-brain"></i> Psicológicos & Emocionales
+            </button>
+            <button class="sintoma-btn sintoma-cognitivo" onclick="selectSymptomCategory('cognitivo')">
+                <i class="fas fa-puzzle-piece"></i> Cognitivos & Neurológicos
+            </button>
+        </div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 6: CHAT -->
+    <div id="chat-screen" class="screen">
+        <div class="screen-header" style="display:flex;align-items:center;gap:15px;">
+            <button onclick="navigateTo('asistente')" style="background:none;border:none;font-size:24px;cursor:pointer;color:#333;">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1 style="font-size:24px;"><i class="fas fa-comments"></i> Chat</h1>
+        </div>
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message message-bot">Hola mi estimado, soy su manager de asistente virtual. Sus consultas serán atendidas de forma eficaz. ¿En qué podemos atenderle?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Escriba su consulta..." onkeypress="handleChatKeypress(event)">
+                <button class="btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 7: MEDICAMENTOS -->
+    <div id="medicamentos-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-pills"></i> Medicamentos</h1>
+        </div>
+        <div class="medicamento-proximo">
+            <h2>Próximo Medicamento...</h2>
+            <div class="medicamento-timer" id="med-timer">23 min</div>
+            <div class="medicamento-hora" id="med-time">16:47</div>
+            <div style="margin-top: 15px;">
+                <strong style="font-size: 22px; color: #E65100;">Omeprazol 20mg</strong>
+                <p style="color: #666; margin-top: 5px;">1 cápsula antes de almuerzo</p>
+            </div>
+        </div>
+        <div class="calendario-semanal" id="calendario-semanal"></div>
+        <button class="btn-agregar" onclick="showAddMedicineModal()"><i class="fas fa-plus"></i></button>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 8: MOVILIDAD -->
+    <div id="movilidad-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-running"></i> Movilidad</h1>
+        </div>
+        <div style="padding: 20px;">
+            <p style="font-size: 20px; color: #2E7D32; margin-bottom: 20px; text-align: center; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 15px;">
+                Ejercicios para mantener la circulación y fortalecer huesos
+            </p>
+            <div class="ejercicio-card" onclick="playExercise('caminata')">
+                <h3><i class="fas fa-walking"></i> Caminata Suave</h3>
+                <p>15-20 minutos diarios para mejorar circulación</p>
+            </div>
+            <div class="ejercicio-card" onclick="playExercise('estiramientos')">
+                <h3><i class="fas fa-child"></i> Estiramientos</h3>
+                <p>Flexibilidad articular y prevención de rigidez</p>
+            </div>
+            <div class="ejercicio-card" onclick="playExercise('equilibrio')">
+                <h3><i class="fas fa-balance-scale"></i> Equilibrio</h3>
+                <p>Previene caídas y fortalece core</p>
+            </div>
+            <div class="ejercicio-card" onclick="playExercise('respiracion')">
+                <h3><i class="fas fa-lungs"></i> Respiración</h3>
+                <p>Ejercicios respiratorios para oxigenación</p>
+            </div>
+        </div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 9: MEDITACIÓN -->
+    <div id="meditacion-screen" class="screen">
+        <div class="meditacion-loto">
+            <svg viewBox="0 0 200 200">
+                <path d="M100 20 Q70 60 60 100 Q80 90 100 85 Q120 90 140 100 Q130 60 100 20" fill="none" stroke="white" stroke-width="4"/>
+                <path d="M100 85 Q60 100 40 140 Q70 125 100 115 Q130 125 160 140 Q140 100 100 85" fill="none" stroke="white" stroke-width="4"/>
+                <path d="M100 115 Q70 140 60 180 Q80 165 100 155 Q120 165 140 180 Q130 140 100 115" fill="none" stroke="white" stroke-width="4"/>
+            </svg>
+        </div>
+        <div class="ambiente-grid">
+            <div class="ambiente-card ambiente-bosque" id="ambiente-bosque" onclick="playAmbiente('bosque')">
+                <div class="sound-indicator hidden" id="sound-bosque"><i class="fas fa-volume-up"></i></div>
+                <i class="fas fa-tree"></i><span>Bosque</span>
+            </div>
+            <div class="ambiente-card ambiente-playa" id="ambiente-playa" onclick="playAmbiente('playa')">
+                <div class="sound-indicator hidden" id="sound-playa"><i class="fas fa-volume-up"></i></div>
+                <i class="fas fa-umbrella-beach"></i><span>Playa</span>
+            </div>
+            <div class="ambiente-card ambiente-lluvia" id="ambiente-lluvia" onclick="playAmbiente('lluvia')">
+                <div class="sound-indicator hidden" id="sound-lluvia"><i class="fas fa-volume-up"></i></div>
+                <i class="fas fa-cloud-rain"></i><span>Lluvia</span>
+            </div>
+            <div class="ambiente-card ambiente-rios" id="ambiente-rios" onclick="playAmbiente('rios')">
+                <div class="sound-indicator hidden" id="sound-rios"><i class="fas fa-volume-up"></i></div>
+                <i class="fas fa-water"></i><span>Ríos</span>
+            </div>
+        </div>
+        <div class="audio-player hidden" id="audio-player">
+            <div class="audio-player-info">
+                <h4 id="audio-title">Bosque</h4>
+                <p>Sonido ambiente</p>
+            </div>
+            <div class="audio-controls">
+                <button onclick="toggleAudio()" id="btn-play-pause"><i class="fas fa-pause"></i></button>
+                <button onclick="stopAudio()"><i class="fas fa-stop"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 10: SOS -->
+    <div id="sos-screen" class="screen">
+        <div style="margin-bottom: 30px;"><i class="fas fa-exclamation-triangle" style="font-size: 80px; color: white;"></i></div>
+        <h2 style="font-size: 32px; color: white; margin-bottom: 20px;">¿EMERGENCIA?</h2>
+        <div class="sos-countdown" id="sos-countdown">7</div>
+        <p class="sos-message">Llamando a contacto de emergencia en...<<br><span id="sos-contact-name">Doctor asiste...</span></p>
+        <button class="btn-cancelar" onclick="cancelSOS()"><i class="fas fa-times-circle"></i> CANCELAR</button>
+    </div>
+
+    <!-- PANTALLA 11: CONTACTOS -->
+    <div id="contactos-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-address-book"></i> Contactos</h1>
+        </div>
+        <div id="contactos-list"></div>
+        <button class="btn-agregar-contacto" onclick="addContact()"><i class="fas fa-plus"></i> Agregar Contacto</button>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- PANTALLA 12: AJUSTES -->
+    <div id="ajustes-screen" class="screen">
+        <div class="screen-header">
+            <h1><i class="fas fa-cog"></i> Ajustes</h1>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-volume-up"></i> Sonido</h3><p>Activar sonidos de la app</p></div>
+            <div class="toggle-switch active" id="toggle-sonido" onclick="toggleSetting('sonido')"></div>
+        </div>
+        <div class="ajuste-item">
+            <div style="width: 100%;">
+                <h3><i class="fas fa-font"></i> Tamaño de letra</h3>
+                <div class="font-size-slider">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                        <span style="font-size:14px;">Aa 25%</span><span style="font-size:14px;">100%</span>
+                    </div>
+                    <input type="range" min="25" max="100" value="100" id="font-size-range" oninput="changeFontSize(this.value)">
+                </div>
+            </div>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-music"></i> Música Ambiente</h3><p>Reproducción en segundo plano</p></div>
+            <div class="toggle-switch active" id="toggle-musica" onclick="toggleSetting('musica')"></div>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-bell"></i> Tono de alarma</h3><p>Seleccionar tono de notificación</p></div>
+            <i class="fas fa-chevron-right" style="color: #666; font-size: 24px;"></i>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-exclamation-circle"></i> Alerta de SOS</h3><p>Configurar contacto de emergencia</p></div>
+            <i class="fas fa-chevron-right" style="color: #666; font-size: 24px;"></i>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-broadcast-tower"></i> Notificar SOS a todos</h3><p>Enviar alerta a todos los contactos</p></div>
+            <div class="toggle-switch" id="toggle-sos-all" onclick="toggleSetting('sos-all')"></div>
+        </div>
+        <div class="ajuste-item">
+            <div style="width: 100%;">
+                <h3><i class="fas fa-eye"></i> Tonalidades de daltonismo</h3>
+                <select id="daltonismo-select" onchange="changeDaltonismo(this.value)" style="width:100%;padding:10px;font-size:18px;border-radius:10px;border:2px solid #ddd;margin-top:10px;">
+                    <option value="normal">Normal</option>
+                    <option value="protanopia">Protanopia</option>
+                    <option value="deuteranopia">Deuteranopia</option>
+                    <option value="tritanopia">Tritanopia</option>
+                </select>
+            </div>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-film"></i> Animaciones</h3><p>Transiciones entre pantallas</p></div>
+            <div class="toggle-switch active" id="toggle-animaciones" onclick="toggleSetting('animaciones')"></div>
+        </div>
+        <div class="ajuste-item">
+            <div style="width: 100%;">
+                <h3><i class="fas fa-sun"></i> Ajuste de Brillo</h3>
+                <input type="range" min="20" max="100" value="100" id="brillo-range" oninput="changeBrillo(this.value)" style="width:100%;margin-top:10px;">
+            </div>
+        </div>
+        <div class="ajuste-item">
+            <div><h3><i class="fas fa-moon"></i> Modo Oscuro</h3><p>Interfaz con colores oscuros</p></div>
+            <div class="toggle-switch" id="toggle-dark" onclick="toggleSetting('dark')"></div>
+        </div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <!-- NAVEGACIÓN INFERIOR -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-btn active" id="nav-home" onclick="navigateTo('dashboard')">
+            <i class="fas fa-home"></i><span>Inicio</span>
+        </button>
+        <button class="nav-btn" id="nav-contactos" onclick="navigateTo('contactos')">
+            <i class="fas fa-user"></i><span>Contactos</span>
+        </button>
+        <button class="nav-btn" id="nav-ajustes" onclick="navigateTo('ajustes')">
+            <i class="fas fa-cog"></i><span>Ajustes</span>
+        </button>
+    </nav>
+
+    <!-- MODALES -->
+    <div class="modal-overlay hidden" id="sos-config-modal">
+        <div class="sos-config-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 50px; color: #D32F2F; margin-bottom: 15px;"></i>
+            <h2>Configurar Emergencia</h2>
+            <p>Antes de los casos de emergencia, por favor registre el contacto deseado para la llamada y luego seleccione aceptar.</p>
+            <div id="sos-contact-list" style="text-align:left; margin: 15px 0;"></div>
+            <button class="btn-modal btn-primary" onclick="acceptSOSConfig()"><i class="fas fa-check"></i> Aceptar</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="add-medicine-modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-pills"></i> Agregar Medicamento</h2>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Nombre del medicamento:</label>
+                <input type="text" id="new-med-name" placeholder="Ej: Omeprazol" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+            </div>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Dosis:</label>
+                <input type="text" id="new-med-dosis" placeholder="Ej: 20mg - 1 cápsula" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+            </div>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Hora:</label>
+                <input type="time" id="new-med-time" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+            </div>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Frecuencia:</label>
+                <select id="new-med-freq" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+                    <option value="daily">Todos los días</option>
+                    <option value="weekdays">Lunes a Viernes</option>
+                    <option value="weekends">Fines de semana</option>
+                    <option value="custom">Personalizado</option>
+                </select>
+            </div>
+            <button class="btn-modal btn-primary" onclick="saveNewMedicine()"><i class="fas fa-save"></i> Guardar</button>
+            <button class="btn-modal btn-danger" onclick="closeModal('add-medicine-modal')" style="margin-top: 10px;"><i class="fas fa-times"></i> Cancelar</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="add-contact-modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user-plus"></i> Agregar Contacto</h2>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Nombre:</label>
+                <input type="text" id="new-contact-name" placeholder="Nombre del contacto" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+            </div>
+            <div style="margin: 15px 0;">
+                <label style="display:block; font-size: 18px; margin-bottom: 5px; color: #333;">Teléfono:</label>
+                <input type="tel" id="new-contact-phone" placeholder="+56 9 XXXX XXXX" style="width:100%; padding: 15px; font-size: 20px; border: 2px solid #ddd; border-radius: 10px;">
+            </div>
+            <button class="btn-modal btn-primary" onclick="saveNewContact()"><i class="fas fa-save"></i> Guardar</button>
+            <button class="btn-modal btn-danger" onclick="closeModal('add-contact-modal')" style="margin-top: 10px;"><i class="fas fa-times"></i> Cancelar</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
